@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -107,6 +108,24 @@
       text-decoration: underline;
       text-underline-offset: 4px;
     }
+
+    /* ストレスチェック専用LPの追加お問い合わせ導線 */
+    .intro-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      margin-top: 20px;
+    }
+
+    .intro-actions .price-jump { margin-top: 0; }
+
+    .cta-inline {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .cta-inline .btn { max-width: 100%; }
 
     .price-jump:hover { color: var(--blue-deep); }
     #price-heading { scroll-margin-top: 18px; }
@@ -382,6 +401,9 @@
       .notes-box { padding: 20px; }
       .contact { padding: 28px 18px; }
       .contact h2 { font-size: 19px; }
+      .intro-actions { align-items: flex-start; flex-direction: column; }
+      .intro-actions .btn { width: 100%; }
+      .cta-inline .btn { width: 100%; }
       .home { font-size: 11px; }
     }
 
@@ -412,8 +434,11 @@
         導入準備から実施後の対応まで、
         専門的な実施・運用を担います。
       </p>
-      <!-- ② 料金プランに移動 -->
-      <a class="price-jump" href="#price-heading">料金を見る <span aria-hidden="true">↓</span></a>
+      <!-- 料金へのリンク＋ご相談ボタン（1か所目） -->
+      <div class="intro-actions">
+        <a class="price-jump" href="#price-heading">料金を見る <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="mailto:kenko.gift@outlook.jp?subject=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E5%BE%93%E6%A5%AD%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E5%90%8D%0A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%80%E5%BA%A6%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%EF%BC%89%0A%0A%E2%80%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A0%E3%81%91%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">一度話を聞いてみたい</a>
+      </div>
     </section>
 
     <!-- ① 見出しを短くする -->
@@ -508,6 +533,10 @@
         ※ 社内担当者の選任、対象者名簿の提出、社内周知・配布、必要に応じた未受検者への声かけは会社にお願いしています。
 医師面接指導の申出があった際は、H＋が手順をご案内します。ご希望に応じて、申込・日程調整の代行も承ります（別料金）。
       </p>
+      <!-- 支援内容を読んだ方向け（2か所目） -->
+      <div class="cta-inline">
+        <a class="btn" href="mailto:kenko.gift@outlook.jp?subject=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E5%BE%93%E6%A5%AD%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E5%90%8D%0A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%80%E5%BA%A6%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%EF%BC%89%0A%0A%E2%80%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A0%E3%81%91%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">導入について相談する</a>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="faq-heading">
@@ -536,6 +565,10 @@
     <p>個人のストレスチェック結果は、本人の同意なく会社に提供されません。</p>
   </div>
 </div>
+      <!-- よくある質問の直後（3か所目） -->
+      <div class="cta-inline">
+        <a class="btn" href="mailto:kenko.gift@outlook.jp?subject=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E5%BE%93%E6%A5%AD%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E5%90%8D%0A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%80%E5%BA%A6%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%EF%BC%89%0A%0A%E2%80%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A0%E3%81%91%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">料金・導入について相談する</a>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="price-heading">
@@ -583,13 +616,13 @@
     </section>
 
     <section class="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">自社の場合、いくらになる？</h2>
+      <h2 id="contact-heading">料金や導入について、まずはご相談ください</h2>
       <p>人数や実施時期に合わせてご案内します。<br>導入前のご相談から承ります。</p>
-      <a class="btn" href="mailto:kenko.gift@outlook.jp?subject=ストレスチェック導入のご相談">
+      <a class="btn" href="mailto:kenko.gift@outlook.jp?subject=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E5%BE%93%E6%A5%AD%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E5%90%8D%0A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%80%E5%BA%A6%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%EF%BC%89%0A%0A%E2%80%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A0%E3%81%91%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">
         料金・導入について相談する
       </a>
       <div class="mail">
-        メール：<a href="mailto:kenko.gift@outlook.jp">kenko.gift@outlook.jp</a>
+        メール：<a href="mailto:kenko.gift@outlook.jp?subject=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E5%BE%93%E6%A5%AD%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E5%90%8D%0A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%80%E5%BA%A6%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%EF%BC%89%0A%0A%E2%80%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A0%E3%81%91%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">kenko.gift@outlook.jp</a>
       </div>
     </section>
 
@@ -608,3 +641,8 @@
   </footer>
 </body>
 </html>
+
+
+
+
+0
