@@ -86,8 +86,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      border-bottom: 1px solid rgba(217,225,218,.84);
-      background: rgba(251,250,245,.92);
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
       backdrop-filter: blur(14px);
     }
 
@@ -584,6 +584,9 @@
       .option-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .option-grid > .option:last-child {
+        grid-column: 1 / -1;
+      }
 
       .case-flow {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -595,6 +598,12 @@
     }
 
     @media (min-width: 920px) {
+      .option-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .option-grid > .option:last-child {
+        grid-column: auto;
+      }
       .nav {
         display: flex;
       }
@@ -896,7 +905,7 @@
           <article class="card">
             <span class="card-number">01</span>
             <h3>健診の仕組みづくり・運用支援</h3>
-            <p>健診の実施、受診確認、結果の見方、必要な受診勧奨までを整理します。健診は単なる年1回の行事ではなく、社員の状態に気づく接点の一つとして扱います。</p>
+            <p>健診の実施、受診状況や結果の確認、必要な受診勧奨、医師の意見聴取に向けた調整まで支援します。健診は単なる年1回の行事ではなく、社員の状態に気づく接点の一つとして扱います。</p>
           </article>
          <article class="card">
   <span class="card-number">02</span>
@@ -916,7 +925,7 @@
           <article class="card">
             <span class="card-number">05</span>
             <h3>組織傾向の整理・事業主への共有</h3>
-            <p>個人が特定されない形に配慮しながら、面談や相談から見える組織の傾向を整理します。職場環境、若手フォロー、管理職の負担、休職・復職リスクなど、経営判断に使える形で共有します。</p>
+            <p>個人が特定されない形に配慮しながら、面談や相談から見える組織の傾向を整理します。職場環境、社員の困りごと、管理職の負担、休職・復職リスクなど、経営判断に使える形で共有します。</p>
           </article>
           <article class="card">
             <span class="card-number">06</span>
@@ -954,13 +963,6 @@
           <p>基本サービスに加えて、個別の状況や会社のフェーズに合わせた支援を組み合わせられます。</p>
         </div>
         <div class="option-grid">
-  <div class="option">
-    <span class="option-mark">+</span>
-    <div>
-      <strong>新入職フォロー</strong><br>
-      <span>入社後の不安や働き方の変化を早めに確認し、定着に向けたフォローにつなげます。</span>
-    </div>
-  </div>
 
   <div class="option">
     <span class="option-mark">+</span>
@@ -987,13 +989,6 @@
     </div>
   </div>
 
-  <div class="option">
-    <span class="option-mark">+</span>
-    <div>
-      <strong>特別サーベイ</strong><br>
-      <span>繁忙期、組織変更、新拠点立ち上げなどに合わせて、社員の状態を確認します。</span>
-    </div>
-  </div>
 </div>
     </section>
 
