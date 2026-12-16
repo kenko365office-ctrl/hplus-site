@@ -97,6 +97,29 @@
       .principle .mvv-label {font-size:1.65rem}
       .principle h3 {font-size:1.45rem}
     }
+
+    /* SDGs: concise information about H＋'s contribution */
+    .sdgs {padding:clamp(58px,7vw,90px) 0;text-align:center}
+    .sdgs h2 {margin:0 0 16px;color:var(--deep)}
+    .sdgs-intro {font-size:clamp(1rem,2vw,1.12rem);font-weight:700;color:var(--ink)}
+    .sdgs-goals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:36px auto 32px;max-width:900px;list-style:none;padding:0}
+    .sdgs-goal {display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .sdgs-icon {width:112px;height:112px;display:block;object-fit:contain}
+    .sdgs-icon[hidden],.sdgs-icon-fallback[hidden] {display:none}
+    .sdgs-icon-fallback {display:grid;place-content:center;width:112px;height:112px;border:1px solid var(--line);background:var(--soft);color:var(--deep);font-weight:800;font-size:1rem;line-height:1.4}
+    .sdgs-goal h3 {font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.5;font-weight:800;color:var(--ink)}
+    .sdgs-goal p {color:var(--muted);font-size:.94rem;line-height:1.75;margin-top:8px}
+    .sdgs-outlook {max-width:760px;margin:0 auto;color:var(--muted);font-size:1rem;line-height:1.95;text-align:left}
+    .sdgs-source {max-width:760px;margin:26px auto 0;color:var(--muted);font-size:.76rem;line-height:1.6;text-align:left}
+    .sdgs-source a {text-underline-offset:3px}
+    @media(max-width:600px){
+      .sdgs-goals {grid-template-columns:1fr;gap:0;margin:26px auto 24px}
+      .sdgs-goal {flex-direction:row;text-align:left;padding:18px 0;gap:16px;border-bottom:0}
+      .sdgs-goal:last-child {border-bottom:1px solid var(--line)}
+      .sdgs-icon,.sdgs-icon-fallback {width:90px;height:90px;flex-shrink:0}
+      .sdgs-goal h3 {font-size:1.05rem}
+      .sdgs-goal p {margin-top:5px;font-size:.9rem}
+    }
 </style>
 </head>
 <body>
@@ -148,6 +171,32 @@
 <p>保健師がいない会社にも、保健師がいるかのように健康管理が機能する仕組みをつくる。そこから、外部保健室 H＋は生まれました。</p>
 <p class="sign">外部保健室 H＋ 代表・保健師<strong>谷口 友里恵</strong></p>
 </div><figure class="story-portrait"><img alt="外部保健室 H＋ 代表・保健師 谷口友里恵" loading="lazy" onerror="this.closest('figure').hidden=true;this.closest('.story-layout').classList.add('no-photo')" src="profile.jpg"/></figure></div>
+</section>
+
+<section aria-labelledby="sdgs-heading" class="section sdgs" id="sdgs">
+<div class="wrap">
+<h2 id="sdgs-heading">SDGsへの取り組み</h2>
+<p class="sdgs-intro">事業を通じて、持続可能な社会の実現へ。</p>
+<ul class="sdgs-goals">
+<li class="sdgs-goal">
+<img class="sdgs-icon" src="https://www.unic.or.jp/files/sdg_icon_03_ja_2.png" width="112" height="112" alt="目標3 すべての人に健康と福祉を" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"/>
+<span class="sdgs-icon-fallback" hidden>SDGs<br/>目標3</span>
+<div><h3>疾病予防と心身の健康支援</h3><p>健診支援や健康相談を通じて、健康を大切にできる機会をつくります。</p></div>
+</li>
+<li class="sdgs-goal">
+<img class="sdgs-icon" src="https://www.unic.or.jp/files/sdg_icon_08_ja_2.png" width="112" height="112" alt="目標8 働きがいも経済成長も" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"/>
+<span class="sdgs-icon-fallback" hidden>SDGs<br/>目標8</span>
+<div><h3>働く人の健康を大切にする職場づくり</h3><p>不調への早期対応や休職・復職支援を通じて、安心して働ける環境づくりを支えます。</p></div>
+</li>
+<li class="sdgs-goal">
+<img class="sdgs-icon" src="https://www.unic.or.jp/files/sdg_icon_10_ja_3.png" width="112" height="112" alt="目標10 人や国の不平等をなくそう" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"/>
+<span class="sdgs-icon-fallback" hidden>SDGs<br/>目標10</span>
+<div><h3>企業規模による健康支援の格差の解消</h3><p>従業員50人未満の企業に、保健師による健康支援を届ける仕組みをつくります。</p></div>
+</li>
+</ul>
+<p class="sdgs-outlook">日本の企業の99.7％を占める中小企業。<br/>H＋は、その中でも従業員50人未満の企業を中心に、必要な健康支援を届けます。<br/><br/>企業・専門職・行政との連携を広げ、企業規模や働き方に左右されず、働く人が必要な健康支援を受け、その先の人生にも健康を残せる社会の実現を目指します。</p>
+<p class="sdgs-source">企業数の出典：<a href="https://www.chusho.meti.go.jp/koukai/chousa/chu_kigyocnt/2023/231213chukigyocnt.html" target="_blank" rel="noopener noreferrer">中小企業庁「中小企業・小規模事業者の数（2021年6月時点）」</a>（民営・非一次産業）<br/>SDGsについて：<a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener noreferrer">国連公式サイト</a>（アイコン出典：国連広報センター）<br/>本ページの内容は国連の承認を受けたものではなく、国連、国連職員または加盟国の見解を反映するものではありません。</p>
+</div>
 </section>
 <section aria-labelledby="closing-heading" class="closing">
 <div class="reading">

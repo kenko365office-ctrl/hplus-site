@@ -806,6 +806,35 @@
     padding: 36px 0;
   }
 }
+  
+    /* Make the philosophy page entrance visible without changing other buttons. */
+    #profile .philosophy-link {
+      background: var(--deep);
+      color: #fff;
+      border-color: var(--deep);
+      min-height: 50px;
+      padding: 14px 24px;
+      margin: 4px 0 0;
+      box-shadow: 0 6px 18px rgba(21,87,200,.18);
+      text-align: center;
+    }
+    #profile .philosophy-link:hover {
+      background: #1048a8;
+      border-color: #1048a8;
+      color: #fff;
+    }
+    #profile .philosophy-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    @media (max-width: 767px) {
+      #profile .philosophy-link {
+        width: 100%;
+        max-width: 420px;
+        min-height: 52px;
+        font-size: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1045,7 +1074,7 @@
   早めに動ける仕組みを整えます。
 </p>
           <div style="margin-top:20px;">
-            <a class="button secondary" href="philosophy.html">H＋の想い・理念を見る →</a>
+            <a class="button philosophy-link" href="philosophy.html">H＋の想い・理念を見る →</a>
           </div>
              <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--line);">
             <strong style="color:var(--deep);">対応エリア</strong>
