@@ -261,24 +261,70 @@
       color: var(--muted);
     }
 
-    /* Q&A */
-    .faq-box {
-      background: var(--light-blue);
-      border-radius: 14px;
-      padding: 24px 27px;
-    }
+    /* Q&A：既存の配色を使った、質問ごとに開閉できるFAQ */
+    .faq-group + .faq-group { margin-top: 26px; }
 
-    .faq-question {
-      font-size: 17px;
+    .faq-group-title {
+      margin: 0 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--blue);
+      font-size: 16px;
       font-weight: 800;
-      line-height: 1.6;
-      margin: 0 0 12px;
+      line-height: 1.5;
       color: var(--blue-deep);
     }
 
-    .faq-answer { margin: 0; font-size: 14px; }
-    .faq-answer p { margin: 0 0 12px; }
+    .faq-list { display: grid; gap: 8px; }
+
+    .faq-box {
+      background: var(--light-blue);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      min-height: 55px;
+      margin: 0;
+      color: var(--blue-deep);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.6;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question::marker { content: ""; }
+    .faq-question > span { min-width: 0; overflow-wrap: anywhere; }
+    .faq-question::after {
+      content: "+";
+      font-size: 22px;
+      line-height: 1;
+      color: var(--blue-deep);
+      font-weight: 600;
+      flex: 0 0 19px;
+      text-align: center;
+    }
+    .faq-box[open] .faq-question::after { content: "−"; }
+    .faq-question:focus-visible {
+      outline: 2px solid var(--blue-deep);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+    .faq-answer {
+      margin: 0;
+      padding: 2px 18px 17px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .faq-answer p { margin: 0 0 10px; }
     .faq-answer p:last-child { margin-bottom: 0; }
+    .faq-sources { margin-top: 16px; }
 
     /* 料金 */
     .price-grid {
@@ -422,8 +468,8 @@
       .compare-arrow::before { content: "↓"; }
 
       .compare-box.after { border-left: 3px solid var(--blue); }
-      .faq-box { padding: 19px; }
-      .faq-question { font-size: 16px; }
+      .faq-question { font-size: 15px; padding: 13px 14px; gap: 10px; }
+      .faq-answer { padding: 2px 14px 15px; }
       .price-grid { grid-template-columns: 1fr; gap: 12px; }
       .price-card { padding: 22px; }
       .figure { font-size: 38px; }
@@ -570,30 +616,124 @@
 
     <section class="section" aria-labelledby="faq-heading">
       <h2 id="faq-heading">よくあるご質問</h2>
-      <div class="faq-box">
-        <p class="faq-question">
-          Q. 無料のストレスチェックツールだけで、法律上の義務を果たせますか？
-        </p>
-        <div class="faq-answer">
-          <p><strong>無料ツールを利用するだけでは、法定のストレスチェックは完了しません。</strong></p>
-          <p>
-            制度に沿った実施には、医師・保健師等の「実施者」の確保が必要です。
-結果の評価、高ストレス者の確認、医師面接対象者の選定、必要な記録管理なども行います。
-          </p>
-          <p>
-            H＋では、保健師が実施者となり、受検システムの準備から実施後の対応まで、
-            専門的な運用を担います。
-          </p>
+      <div class="faq-group">
+        <h3 class="faq-group-title">ストレスチェック制度について</h3>
+        <div class="faq-list">
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 50人未満の事業場は、いつまでに何をすればいいのですか？</span></summary>
+            <div class="faq-answer">
+              <p>2028年4月1日から実施が義務化され、対象となる労働者に対して年1回、定期的にストレスチェックを実施する必要があります。施行後1年以内に初回の実施が必要です。</p>
+              <p>実施者の確保、社内ルールの整備、個人結果の通知・保存、医師面接指導の体制なども準備します。常時50人未満の事業場は、労働基準監督署へのストレスチェック実施結果の報告は不要です。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. ストレスチェックは本当に意味があるのですか？</span></summary>
+            <div class="faq-answer">
+              <p>ストレスチェックは、従業員自身がストレスの状態に気づき、セルフケアやメンタルヘルス不調の予防につなげるためのものです。また、集団分析を通じて職場環境の改善にも活用できます。</p>
+              <p>H＋では、厚生労働省が推奨する57項目の「職業性ストレス簡易調査票」を使用しています。単に質問に答えてもらうだけではなく、何のために受けるのかを伝え、従業員が自分自身のために受検できるよう、周知の段階から工夫しています。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 実施者とは、何をする人ですか？</span></summary>
+            <div class="faq-answer">
+              <p>医師や保健師など、ストレスチェックを専門的な立場から担う有資格者です。調査票や評価方法の確認、結果の評価、高ストレス者の選定、医師面接指導の必要性の判断などを行います。</p>
+              <p>実施者と、事務作業を行う実施事務従事者は別の役割です。H＋では、保健師が実施者を担当します。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 無料のストレスチェックと有料サービスは何が違うのですか？</span></summary>
+            <div class="faq-answer">
+              <p><strong>無料ツールを利用するだけでは、法定のストレスチェックは完了しません。</strong></p>
+              <p>制度に沿った実施には、医師・保健師等の「実施者」の確保が必要です。結果の評価、高ストレス者の確認、医師面接対象者の選定、必要な記録管理なども行います。</p>
+              <p>H＋では、保健師が実施者となり、受検システムの準備から実施後の対応まで、専門的な運用を担います。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 義務化前でも実施できますか？ 今から実施するメリットは？</span></summary>
+            <div class="faq-answer">
+              <p>はい。50人未満の事業場では、現在もストレスチェックの実施は努力義務となっています。</p>
+              <p>ストレスチェックは、義務化への対応だけが目的ではありません。特に小規模な会社では、一人ひとりが健康に働き続けられることが、職場全体の安定にもつながります。従業員が自分の心の健康に立ち止まり、必要なセルフケアや相談につながる機会をつくることは、義務化の有無にかかわらず大切です。</p>
+              <p>今から実施することで、従業員の健康を大切にする会社の姿勢を伝えるとともに、義務化に向けて自社に合った運用方法を整えておくこともできます。</p>
+            </div>
+          </details>
         </div>
       </div>
-     <div class="faq-box" style="margin-top: 16px;">
-  <p class="faq-question">
-    Q. 会社は従業員一人ひとりの結果を見ることができますか？
-  </p>
-  <div class="faq-answer">
-    <p>個人のストレスチェック結果は、本人の同意なく会社に提供されません。</p>
-  </div>
-</div>
+      <div class="faq-group">
+        <h3 class="faq-group-title">実際の導入・運用について</h3>
+        <div class="faq-list">
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 従業員が5人程度の会社でも実施できますか？</span></summary>
+            <div class="faq-answer">
+              <p>はい。H＋では1〜49名の小規模事業場を主な対象としています。少人数でも実施できるよう、会社の規模や職場環境に合わせて運用を整えます。なお、1〜9名のプランに集団分析は含まれていません。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 社内に専門知識のある担当者がいなくても大丈夫ですか？ 会社側は何をするのですか？</span></summary>
+            <div class="faq-answer">
+              <p>専門知識を持つ方が社内にいなくても導入できます。会社には方針の決定、関係労働者の意見聴取、社内担当者の選定、対象者名簿の準備、実施期間の決定、従業員への周知・受検案内の配布などをお願いします。</p>
+              <p>必要な手順や資料はH＋がご案内します。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 従業員のメールアドレスがなくても実施できますか？</span></summary>
+            <div class="faq-answer">
+              <p>はい。個別のQRコードや受検コードを使って回答できます。この方法であれば、従業員のメールアドレスを収集する必要はありません。</p>
+              <p>スマートフォンやパソコンから受検でき、回答時間は約8分が目安です（個人差があります）。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 従業員の個人結果は誰が管理するのですか？ 社長は見られますか？</span></summary>
+            <div class="faq-answer">
+              <p>個人結果は本人と実施者などの権限を持つ者が取り扱い、本人の同意なく会社に提供されることはありません。</p>
+              <p>会社に結果が提供されない場合、実施者等が適切に保存できる体制を会社が確保する必要があります。実施者等による5年間の保存が推奨されており、本人の同意により会社が結果を受け取った場合は、会社に5年間の保存義務があります。</p>
+              <p>H＋では個人結果を適切に管理し、保存方法や契約終了時の引継ぎについても導入時にご案内します。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 高ストレス者が出たらどうするのですか？</span></summary>
+            <div class="faq-answer">
+              <p>高ストレスと判定されただけで、会社に通知されるわけではありません。実施者が医師面接指導の必要性を判断し、対象者に申出方法を案内します。</p>
+              <p>面接指導の対象となった本人から申出があった場合は、会社が医師による面接指導を実施し、医師の意見を踏まえて必要な対応を検討します。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 医師による面接指導はどう手配するのですか？</span></summary>
+            <div class="faq-answer">
+              <p>産業医がいない小規模事業場では、外部の医師や地域産業保健センターを利用する方法があります。地域産業保健センターでは、利用条件や受入状況により、無料で面接指導を受けられる場合があります。</p>
+              <p>H＋では利用方法や手順をご案内します。ご希望に応じて申込・日程調整の代行も承ります（別料金）。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="faq-group">
+        <h3 class="faq-group-title">H＋のサービスについて</h3>
+        <div class="faq-list">
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 費用はいくらかかるのですか？</span></summary>
+            <div class="faq-answer">
+              <p>1〜9名：年額40,000円（税別）。<br>10〜49名：年額50,000円＋対象者1人につき1,000円（税別）。</p>
+              <p>保健師による実施者業務と導入・運用支援を含みます。10〜49名のプランでは、有効回答者が10名以上で個人が特定されない条件を満たす場合の集団分析結果の提供も含みます。</p>
+              <p>医師面接指導の費用や申込・日程調整代行、集団分析結果を踏まえた職場改善の伴走支援は別途です。</p>
+              <p><a href="#price-heading">料金プランを見る →</a></p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 他社のストレスチェックサービスとH＋は何が違うのですか？</span></summary>
+            <div class="faq-answer">
+              <p>H＋は1〜49名の小規模事業場に特化しています。保健師が実施者として、導入から運用まで一貫して担当します。担当者が変わらず、困ったときに直接相談できることも特徴です。</p>
+              <p>また、従業員が納得して受検できるよう、周知の段階から工夫しています。小規模企業でも無理なく制度を運用できることを重視しています。</p>
+            </div>
+          </details>
+          <details class="faq-box">
+            <summary class="faq-question"><span>Q. 健康診断も十分にできていません。何から始めればよいですか？</span></summary>
+            <div class="faq-answer">
+              <p>健康診断の実施状況や健診後の対応など、まずは現在の健康管理体制を確認することが大切です。</p>
+              <p>H＋では、ストレスチェックだけでなく、小規模企業の健康管理体制の整備についてもご相談いただけます。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <p class="small faq-sources">参考：<a href="https://kokoro.mhlw.go.jp/etc/small-sc/" target="_blank" rel="noopener noreferrer">厚生労働省「小規模事業場のストレスチェック制度」</a>、<a href="https://www.pref.kanagawa.jp/docs/iy8/shougaikenkou/p1151793.html" target="_blank" rel="noopener noreferrer">神奈川県「地域産業保健センターのご案内」</a>。</p>
       <!-- よくある質問の直後（3か所目） -->
       <div class="cta-inline">
         <a class="btn" href="mailto:kenko.gift@outlook.jp?subject=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E5%BE%93%E6%A5%AD%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E5%90%8D%0A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%80%E5%BA%A6%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%EF%BC%89%0A%0A%E2%80%BB%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A0%E3%81%91%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">料金・導入について相談する</a>
@@ -679,8 +819,3 @@
   </footer>
 </body>
 </html>
-
-
-
-
-
