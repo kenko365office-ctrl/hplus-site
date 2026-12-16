@@ -807,6 +807,32 @@
   }
 }
   
+    /* Keep philosophy easy to discover on mobile without competing with the main action. */
+    .hero-philosophy-row {
+      margin-top: 10px;
+    }
+    .hero .hero-philosophy-link {
+      color: var(--deep);
+      background: var(--white);
+      border: 2px solid var(--deep);
+      box-shadow: none;
+      text-align: center;
+    }
+    .hero .hero-philosophy-link:hover {
+      background: var(--soft);
+      color: var(--deep);
+      border-color: var(--deep);
+    }
+    .hero .hero-philosophy-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    @media (max-width: 699px) {
+      .hero .hero-philosophy-link {
+        width: 100%;
+      }
+    }
+
     /* Make the philosophy page entrance visible without changing other buttons. */
     #profile .philosophy-link {
       background: var(--deep);
@@ -872,6 +898,9 @@
             <!-- TODO: 問い合わせフォームのURLに差し替えてください -->
            <a class="button" href="#contact">まず状況を整理する</a>
             <a class="button secondary" href="#service">サービス内容を見る</a>
+          </div>
+          <div class="hero-philosophy-row">
+            <a class="button hero-philosophy-link" href="philosophy.html">H＋の想い・理念を見る →</a>
           </div>
         </div>
 
